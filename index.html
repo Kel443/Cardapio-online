@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Estilo/Style.css">
+  <link rel="stylesheet" href="Estilo/Mobile.css">
+  <title>Acarajé do Eder - Cardápio Virtual</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img class="imagemheadr" src="Imagens/Acarajé do Eder ao Pôr do Sol.png" alt="Acarajé do Eder">
+    <div class="header-overlay">
+      <h1>Acarajé do Eder</h1>
+      <p class="header-sub">🦐 Venha saborear nosso Acarajé! 🦐</p>
+      <p class="header-info">📍 Saída p/ Hidrolândia, em frente à ACCU · Rua 4 - Lot. São Francisco · Uibaí - BA</p>
+      <p class="header-info">⏰ Estamos abertos a partir das 18:00hs</p>
+    </div>
+  </header>
+
+  <!-- CARDÁPIO -->
+  <main class="container">
+    <section class="cardapio-section">
+      <h2 class="titulo-secao">⭐ Cardápio - Escolha seu Acarajé</h2>
+
+      <div class="itens-grid">
+
+        <!-- Item 1 -->
+        <div class="item-card">
+          <div class="item-emoji">🫓</div>
+          <div class="item-info">
+            <h3>Acarajé s/ Camarão</h3>
+            <p class="item-desc">Acarajé tradicional sem camarão</p>
+            <span class="item-preco">R$ 8,00</span>
+          </div>
+          <div class="item-controles">
+            <button class="btn-menos" onclick="alterarQtd(this, -1)">−</button>
+            <span class="qtd">0</span>
+            <button class="btn-mais" onclick="alterarQtd(this, 1)">+</button>
+          </div>
+          <span class="item-subtotal" data-preco="8.00">R$ 0,00</span>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="item-card">
+          <div class="item-emoji">🦐</div>
+          <div class="item-info">
+            <h3>Acarajé c/ Camarão</h3>
+            <p class="item-desc">Acarajé recheado com camarão</p>
+            <span class="item-preco">R$ 10,00</span>
+          </div>
+          <div class="item-controles">
+            <button class="btn-menos" onclick="alterarQtd(this, -1)">−</button>
+            <span class="qtd">0</span>
+            <button class="btn-mais" onclick="alterarQtd(this, 1)">+</button>
+          </div>
+          <span class="item-subtotal" data-preco="10.00">R$ 0,00</span>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="item-card">
+          <div class="item-emoji">🍽️</div>
+          <div class="item-info">
+            <h3>Acarajé s/ Camarão no Prato</h3>
+            <p class="item-desc">Servido no prato, sem camarão</p>
+            <span class="item-preco">R$ 9,00</span>
+          </div>
+          <div class="item-controles">
+            <button class="btn-menos" onclick="alterarQtd(this, -1)">−</button>
+            <span class="qtd">0</span>
+            <button class="btn-mais" onclick="alterarQtd(this, 1)">+</button>
+          </div>
+          <span class="item-subtotal" data-preco="9.00">R$ 0,00</span>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="item-card destaque">
+          <div class="item-emoji">🦐🍽️</div>
+          <div class="item-info">
+            <h3>Acarajé c/ Camarão no Prato</h3>
+            <p class="item-desc">Servido no prato com camarão · Mais pedido!</p>
+            <span class="item-preco">R$ 12,00</span>
+          </div>
+          <div class="item-controles">
+            <button class="btn-menos" onclick="alterarQtd(this, -1)">−</button>
+            <span class="qtd">0</span>
+            <button class="btn-mais" onclick="alterarQtd(this, 1)">+</button>
+          </div>
+          <span class="item-subtotal" data-preco="12.00">R$ 0,00</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESUMO DO PEDIDO -->
+    <section class="resumo-section" id="resumo">
+      <h2 class="titulo-secao">🛒 Resumo do Pedido</h2>
+
+      <div class="resumo-box">
+        <div id="resumo-itens">
+          <p class="resumo-vazio">Nenhum item selecionado ainda...</p>
+        </div>
+        <div class="resumo-total">
+          <span>Total:</span>
+          <strong id="total-geral">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <!-- DADOS DO CLIENTE -->
+      <div class="dados-cliente">
+        <h3>📋 Seus Dados</h3>
+        <div class="form-group">
+          <label for="nome">Nome completo *</label>
+          <input type="text" id="nome" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" placeholder="(74) 9 0000-0000" required>
+        </div>
+        <div class="form-group">
+          <label for="endereco">Endereço para entrega</label>
+          <input type="text" id="endereco" placeholder="Rua, número, bairro... (deixe em branco se for retirar)">
+        </div>
+        <div class="form-group">
+          <label for="obs">Observações</label>
+          <textarea id="obs" placeholder="Alguma observação sobre o pedido?" rows="3"></textarea>
+        </div>
+      </div>
+
+      <button class="btn-enviar" onclick="enviarPedido()">
+        📲 Enviar Pedido pelo WhatsApp
+      </button>
+
+      <p class="aviso-whats">O pedido será enviado para o WhatsApp: <strong>(74) 8844-1066</strong></p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Acarajé do Eder 🦐 | Org. Eder e Elivania</p>
+    <p>📞 74 9 8844-1066 | 74 9 8866-2426</p>
+    <p>📍 Rua 4 - Lot. São Francisco, Uibaí - BA</p>
+  </footer>
+
+  <script src="script/Script.js"></script>
+</body>
+</html>
