@@ -130,7 +130,7 @@ function enviarPedido() {
   msg += `\n\n_Pedido feito pelo Cardápio Virtual_ 🌐`;
 
   // --- Abre WhatsApp ---
-  const numero = '5574988441066'; // 55 (Brasil) + DDD + número sem traço/espaço
+  const numero = '557481398197'; // 55 (Brasil) + DDD + número sem traço/espaço
   const urlWhatsApp = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
 
   window.open(urlWhatsApp, '_blank');
